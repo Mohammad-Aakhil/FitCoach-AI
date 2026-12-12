@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>FitCoach AI - Ask Your Diet Coach</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface": "#f9f9ff", "surface-tint": "#006e2d", "surface-container-low": "#f0f3ff",
+                        "surface-container-lowest": "#ffffff", "surface-container-high": "#dee8ff",
+                        "surface-container-highest": "#d8e3fb", "surface-container": "#e7eeff",
+                        "on-surface": "#111c2d", "on-surface-variant": "#3e4a3d",
+                        "primary": "#006b2c", "primary-container": "#00873a", "on-primary": "#ffffff",
+                        "primary-fixed": "#7ffc97", "primary-fixed-dim": "#62df7d",
+                        "secondary": "#3b6842", "secondary-container": "#baecbc",
+                        "outline": "#6e7b6c", "outline-variant": "#bdcaba",
+                    },
+                    fontFamily: { "headline": ["Inter"], "body": ["Inter"] },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f9f9ff; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .typing-dot { animation: blink 1.4s infinite both; }
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes blink { 0%, 80%, 100% { opacity: 0.3; } 40% { opacity: 1; } }
+    </style>
+</head>
+<body class="text-on-surface">
+
+    <!-- SideNavBar -->
+    <aside class="fixed left-0 top-0 h-screen w-[240px] z-40 bg-white border-r border-slate-100 flex flex-col py-4">
+        <div class="text-xl font-bold text-slate-900 px-6 py-8">FitCoach AI</div>
+        <nav class="flex-1 space-y-1">
+            <a class="text-slate-600 hover:bg-slate-50 rounded-lg mx-3 px-4 py-3 flex items-center gap-3 transition-colors" href="index.html">
+                <span class="material-symbols-outlined">home</span>
+                <span class="text-sm font-medium tracking-wide">Home</span>
+            </a>
+            <a class="text-slate-600 hover:bg-slate-50 rounded-lg mx-3 px-4 py-3 flex items-center gap-3 transition-colors" href="calculator.html">
+                <span class="material-symbols-outlined">calculate</span>
+                <span class="text-sm font-medium tracking-wide">Calculator</span>
+            </a>
+            <a class="bg-green-600 text-white rounded-lg mx-3 px-4 py-3 flex items-center gap-3 transition-colors shadow-sm" href="chat.html">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+                <span class="text-sm font-medium tracking-wide">AI Chat</span>
+            </a>
+            <a class="text-slate-600 hover:bg-slate-50 rounded-lg mx-3 px-4 py-3 flex items-center gap-3 transition-colors" href="plan.html">
+                <span class="material-symbols-outlined">description</span>
+                <span class="text-sm font-medium tracking-wide">My Plan</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- TopAppBar -->
+    <header class="fixed top-0 right-0 left-[240px] z-30 bg-white/80 backdrop-blur-md border-b border-slate-50 flex items-center justify-between px-8 h-16">
+        <h1 class="text-lg font-semibold text-on-surface">Ask Your Diet Coach</h1>
+        <div class="flex items-center gap-4">
+            <button onclick="clearChat()" class="px-3 py-1.5 text-xs font-medium text-slate-500 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors flex items-center gap-1" title="Clear chat history">
+                <span class="material-symbols-outlined text-sm">delete</span> Clear
+            </button>
+            <button class="p-2 text-slate-500 hover:text-green-600 transition-colors">
+                <span class="material-symbols-outlined">notifications</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Canvas -->
+    <main class="ml-[240px] pt-16 h-screen flex flex-col bg-surface overflow-hidden">
+        <!-- Chat Area -->
+        <div id="chatArea" class="flex-1 overflow-y-auto p-8 space-y-8 hide-scrollbar">
+            <!-- AI Intro -->
+            <div class="max-w-3xl mx-auto text-center mb-12">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 text-primary mb-4">
+                    <span class="material-symbols-outlined text-4xl">smart_toy</span>
+                </div>
+                <h2 class="text-2xl font-semibold text-on-surface mb-2">How can I help your nutrition today?</h2>
+                <p class="text-on-surface-variant text-sm max-w-md mx-auto">I'm your AI Diet Coach. Ask me anything about meal plans, nutrition facts, or healthy habits.</p>
+            </div>
+            <!-- Messages will be appended here -->
+            <div id="messages" class="max-w-3xl mx-auto space-y-8"></div>
+        </div>
+
+        <!-- Input & Controls -->
+        <div class="bg-white/80 backdrop-blur-xl border-t border-slate-50 px-8 py-6">
+            <div class="max-w-3xl mx-auto space-y-4">
+                <!-- Suggestion Chips -->
+                <div id="chips" class="flex flex-wrap gap-2">
+                    <button onclick="sendChip(this)" class="chip px-4 py-2 bg-surface-container-low text-on-surface-variant text-xs font-medium rounded-full hover:bg-surface-container-high transition-colors">
+                        Suggest a meal plan
+                    </button>
+                    <button onclick="sendChip(this)" class="chip px-4 py-2 bg-surface-container-low text-on-surface-variant text-xs font-medium rounded-full hover:bg-surface-container-high transition-colors">
+                        Foods high in protein
+                    </button>
+                    <button onclick="sendChip(this)" class="chip px-4 py-2 bg-surface-container-low text-on-surface-variant text-xs font-medium rounded-full hover:bg-surface-container-high transition-colors">
+                        Healthy snack ideas
+                    </button>
+                </div>
+                <!-- Input -->
+                <form id="chatForm" class="relative flex items-center">
+                    <input id="chatInput" class="w-full bg-surface-container-lowest border-none focus:ring-2 focus:ring-primary/20 rounded-xl px-6 py-4 pr-16 text-sm text-on-surface shadow-sm placeholder:text-slate-400" placeholder="Type your nutritional question here..." type="text" autocomplete="off"/>
+                    <button type="submit" class="absolute right-2 p-3 bg-primary text-white rounded-lg hover:bg-primary-container transition-all transform active:scale-95 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">send</span>
+                    </button>
+                </form>
+                <p class="text-[10px] text-center text-slate-400 uppercase tracking-[0.1em] font-medium">
+                    AI insights are based on your profile and health goals.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const API_BASE = "http://127.0.0.1:8000";
+        let chatHistory = [];
+
+        function getTime() {
+            return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function addMessage(role, text) {
+            const container = document.getElementById("messages");
+            const div = document.createElement("div");
+
+            if (role === "user") {
+                div.className = "flex items-start gap-4 justify-end";
+                div.innerHTML = `
+                    <div class="bg-primary text-white p-5 rounded-xl rounded-tr-none max-w-[80%] shadow-lg shadow-primary/10">
+                        <p class="text-sm leading-relaxed">${escapeHtml(text)}</p>
+                        <span class="text-[10px] text-primary-fixed/70 mt-2 block text-right uppercase tracking-wider font-semibold">YOU • ${getTime()}</span>
+                    </div>
+                `;
+            } else {
+                div.className = "flex items-start gap-4";
+                div.innerHTML = `
+                    <div class="w-8 h-8 rounded-full bg-surface-container-highest flex-shrink-0 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-sm text-primary">smart_toy</span>
+                    </div>
+                    <div class="bg-surface-container-low backdrop-blur-md p-5 rounded-xl rounded-tl-none max-w-[80%] text-on-surface shadow-sm border border-outline-variant/10">
+                        <div class="text-sm leading-relaxed prose-sm">${formatAiText(text)}</div>
+                        <span class="text-[10px] text-slate-400 mt-2 block uppercase tracking-wider font-semibold">AI COACH • ${getTime()}</span>
+                    </div>
+                `;
+            }
+
+            container.appendChild(div);
+            document.getElementById("chatArea").scrollTop = document.getElementById("chatArea").scrollHeight;
+        }
+
+        function addTypingIndicator() {
+            const container = document.getElementById("messages");
+            const div = document.createElement("div");
+            div.id = "typing";
+            div.className = "flex items-start gap-4";
+            div.innerHTML = `
+                <div class="w-8 h-8 rounded-full bg-surface-container-highest flex-shrink-0 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-sm text-primary">smart_toy</span>
+                </div>
+                <div class="bg-surface-container-low p-5 rounded-xl rounded-tl-none shadow-sm border border-outline-variant/10 flex gap-1">
+                    <div class="w-2 h-2 bg-primary/50 rounded-full typing-dot"></div>
+                    <div class="w-2 h-2 bg-primary/50 rounded-full typing-dot"></div>
+                    <div class="w-2 h-2 bg-primary/50 rounded-full typing-dot"></div>
+                </div>
+            `;
+            container.appendChild(div);
+            document.getElementById("chatArea").scrollTop = document.getElementById("chatArea").scrollHeight;
+        }
+
+        function removeTypingIndicator() {
+            const el = document.getElementById("typing");
+            if (el) el.remove();
+        }
+
+        function escapeHtml(text) {
+            const d = document.createElement("div");
+            d.textContent = text;
+            return d.innerHTML;
+        }
+
+        function formatAiText(text) {
+            // Convert markdown-ish to HTML
+            return text
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\n- /g, '<br>• ')
+                .replace(/\n\d+\. /g, (m) => '<br>' + m.trim() + ' ')
+                .replace(/\n/g, '<br>');
+        }
+
+        async function sendMessage(text) {
+            if (!text.trim()) return;
+
+            // Hide chips after first message
+            document.getElementById("chips").style.display = "none";
+
+            addMessage("user", text);
+            chatHistory.push({ role: "user", content: text });
+
+            addTypingIndicator();
+
+            try {
+                const res = await fetch(`${API_BASE}/chat`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ message: text, history: chatHistory }),
+                });
+                const data = await res.json();
+                removeTypingIndicator();
+                addMessage("ai", data.reply);
+                chatHistory.push({ role: "assistant", content: data.reply });
+            } catch (err) {
+                removeTypingIndicator();
+                addMessage("ai", "Sorry, I couldn't connect to the server. Please make sure the backend is running on port 8000.");
+                console.error(err);
+            }
+        }
+
+        document.getElementById("chatForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const input = document.getElementById("chatInput");
+            sendMessage(input.value);
+            input.value = "";
+        });
+
+        function sendChip(btn) {
+            sendMessage(btn.textContent.trim());
+        }
+
+        // Clear chat history from DB
+        async function clearChat() {
+            if (!confirm("Clear all chat history?")) return;
+            try {
+                await fetch(`${API_BASE}/chat/history`, { method: "DELETE" });
+            } catch (e) {}
+            chatHistory = [];
+            document.getElementById("messages").innerHTML = "";
+            document.getElementById("chips").style.display = "flex";
+        }
+
+        // Load chat history from DB on page load
+        async function loadChatHistory() {
+            try {
+                const res = await fetch(`${API_BASE}/chat/history`);
+                const messages = await res.json();
+                if (messages.length > 0) {
+                    document.getElementById("chips").style.display = "none";
+                    messages.forEach(msg => {
+                        addMessage(msg.role === "user" ? "user" : "ai", msg.content);
+                        chatHistory.push({ role: msg.role, content: msg.content });
+                    });
+                }
+            } catch (err) {
+                console.log("Could not load chat history:", err);
+            }
+        }
+
+        loadChatHistory();
+    </script>
+</body>
+</html>

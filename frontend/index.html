@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>FitCoach AI - Personalized Nutrition</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface": "#f9f9ff",
+                        "surface-tint": "#006e2d",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#23502c",
+                        "on-tertiary": "#ffffff",
+                        "surface-bright": "#f9f9ff",
+                        "on-secondary-fixed": "#002109",
+                        "on-tertiary-fixed-variant": "#8a143c",
+                        "inverse-surface": "#263143",
+                        "surface-container-low": "#f0f3ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-background": "#111c2d",
+                        "on-primary-container": "#f7fff2",
+                        "background": "#f9f9ff",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#baecbc",
+                        "surface-container-highest": "#d8e3fb",
+                        "secondary-fixed": "#bdefbe",
+                        "on-tertiary-fixed": "#3f0016",
+                        "on-primary-fixed-variant": "#005320",
+                        "on-surface-variant": "#3e4a3d",
+                        "secondary-fixed-dim": "#a1d3a4",
+                        "primary": "#006b2c",
+                        "tertiary-fixed-dim": "#ffb2bf",
+                        "surface-container-high": "#dee8ff",
+                        "outline": "#6e7b6c",
+                        "tertiary-fixed": "#ffd9de",
+                        "surface-variant": "#d8e3fb",
+                        "primary-container": "#00873a",
+                        "surface-dim": "#cfdaf2",
+                        "secondary": "#3b6842",
+                        "inverse-primary": "#62df7d",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#fffbff",
+                        "inverse-on-surface": "#ecf1ff",
+                        "primary-fixed": "#7ffc97",
+                        "on-primary-fixed": "#002109",
+                        "surface-container": "#e7eeff",
+                        "primary-fixed-dim": "#62df7d",
+                        "on-secondary-container": "#406c46",
+                        "tertiary-container": "#c74668",
+                        "on-surface": "#111c2d",
+                        "on-error": "#ffffff",
+                        "outline-variant": "#bdcaba",
+                        "tertiary": "#a72d51"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9f9ff;
+        }
+    </style>
+</head>
+<body class="text-on-surface">
+
+    <!-- SideNavBar Component -->
+    <aside class="fixed left-0 top-0 h-screen w-[240px] z-40 bg-white border-r border-slate-100 flex flex-col py-4">
+        <div class="text-xl font-bold text-slate-900 px-6 py-8">FitCoach AI</div>
+        <nav class="flex-1 space-y-1">
+            <a class="bg-green-600 text-white rounded-lg mx-3 px-4 py-3 flex items-center gap-3 transition-colors" href="index.html">
+                <span class="material-symbols-outlined">home</span>
+                <span class="text-sm font-medium tracking-wide">Home</span>
+            </a>
+            <a class="text-slate-600 hover:bg-slate-50 rounded-lg mx-3 px-4 py-3 flex items-center gap-3 transition-colors" href="calculator.html">
+                <span class="material-symbols-outlined">calculate</span>
+                <span class="text-sm font-medium tracking-wide">Calculator</span>
+            </a>
+            <a class="text-slate-600 hover:bg-slate-50 rounded-lg mx-3 px-4 py-3 flex items-center gap-3 transition-colors" href="chat.html">
+                <span class="material-symbols-outlined">smart_toy</span>
+                <span class="text-sm font-medium tracking-wide">AI Chat</span>
+            </a>
+            <a class="text-slate-600 hover:bg-slate-50 rounded-lg mx-3 px-4 py-3 flex items-center gap-3 transition-colors" href="plan.html">
+                <span class="material-symbols-outlined">description</span>
+                <span class="text-sm font-medium tracking-wide">My Plan</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content Canvas -->
+    <main class="ml-[240px] min-h-screen relative">
+        <!-- TopAppBar -->
+        <header class="fixed top-0 right-0 left-[240px] z-30 bg-white/80 backdrop-blur-md border-b border-slate-50 flex items-center justify-between px-8 h-16">
+            <div class="flex items-center gap-4 flex-1"></div>
+            <div class="flex items-center gap-6">
+                <span class="material-symbols-outlined text-slate-500 cursor-pointer hover:text-green-600 transition-colors">notifications</span>
+                <span class="material-symbols-outlined text-slate-500 cursor-pointer hover:text-green-600 transition-colors">settings</span>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="pt-32 pb-20 px-12">
+            <div class="max-w-5xl mx-auto">
+                <div class="flex flex-col md:flex-row items-center gap-16">
+                    <div class="flex-1 space-y-8">
+                        <h1 class="text-[3.5rem] font-bold tracking-tight text-on-surface leading-[1.1]">
+                            Your AI-Powered <br/>
+                            <span class="bg-gradient-to-r from-primary to-primary-container bg-clip-text text-transparent">Diet Coach</span>
+                        </h1>
+                        <p class="text-xl text-on-surface-variant max-w-xl leading-relaxed">
+                            Get personalized calorie and nutrition recommendations powered by AI. Transform your health with precision metabolic tracking.
+                        </p>
+                        <div class="pt-4 flex items-center gap-6">
+                            <a href="calculator.html" class="bg-gradient-to-br from-primary to-primary-container text-white px-10 py-4 rounded-lg font-semibold text-lg shadow-lg hover:brightness-110 active:scale-95 transition-all duration-200">
+                                Get Started
+                            </a>
+                            <a href="#features" class="text-on-surface font-medium border-b-2 border-transparent hover:border-surface-tint transition-all py-1">
+                                How it works
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Decorative Element -->
+                    <div class="flex-1 relative">
+                        <div class="w-full aspect-square rounded-[2.5rem] bg-surface-container-low overflow-hidden relative">
+                            <img alt="Healthy Food" class="w-full h-full object-cover opacity-90" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQN7k2XIV_hMSb8ps6dATu90NRdCLhqsZXzJusMsqCKXDiTTQzxySXwn9LBme8DtA0jbViMzD1wrY1-d3YuxXClD9YILKigA-yTdWjmha4DOEXAVYc-3QGJmpXrjWbJoiDuoR1K1jJUUACpgQP8ng_34EU2xqmRxivWSq76JWTfGNMmyeBxEZzcnMMuoVP9lId3eupYIkQBPnnT2fWQPcBXLWhpL8N-eGxtcSfJhdNXLrooVjAFwGKv-OTf4g9Oj8gmCPDEdwt2Zo"/>
+                            <div class="absolute top-6 right-6 bg-white/90 backdrop-blur p-4 rounded-xl shadow-xl border border-white/20">
+                                <div class="flex items-center gap-3">
+                                    <div class="p-2 bg-primary/10 rounded-lg">
+                                        <span class="material-symbols-outlined text-primary">bolt</span>
+                                    </div>
+                                    <div>
+                                        <p class="text-[0.65rem] font-bold text-slate-400 uppercase tracking-wider">Metabolic Rate</p>
+                                        <p class="text-lg font-bold text-on-surface">2,450 kcal</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature Cards Section -->
+        <section id="features" class="px-12 pb-24">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-surface-container-lowest p-8 rounded-xl transition-all duration-300 hover:translate-y-[-4px]">
+                        <div class="w-14 h-14 bg-surface-container-low rounded-xl flex items-center justify-center mb-8">
+                            <span class="material-symbols-outlined text-primary text-3xl">calculate</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-on-surface mb-4">Smart Calculations</h3>
+                        <p class="text-on-surface-variant leading-relaxed mb-6">
+                            BMI, TDEE, and macro calculations based on your unique body composition and activity levels.
+                        </p>
+                        <span class="text-xs font-bold text-primary uppercase tracking-widest">Precision Tools</span>
+                    </div>
+                    <div class="bg-surface-container-lowest p-8 rounded-xl transition-all duration-300 hover:translate-y-[-4px]">
+                        <div class="w-14 h-14 bg-surface-container-low rounded-xl flex items-center justify-center mb-8">
+                            <span class="material-symbols-outlined text-primary text-3xl">smart_toy</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-on-surface mb-4">AI Chat</h3>
+                        <p class="text-on-surface-variant leading-relaxed mb-6">
+                            Ask anything about diet, nutrition, and meal planning. Get instant, evidence-based answers 24/7.
+                        </p>
+                        <span class="text-xs font-bold text-primary uppercase tracking-widest">Smart Assistant</span>
+                    </div>
+                    <div class="bg-surface-container-lowest p-8 rounded-xl transition-all duration-300 hover:translate-y-[-4px]">
+                        <div class="w-14 h-14 bg-surface-container-low rounded-xl flex items-center justify-center mb-8">
+                            <span class="material-symbols-outlined text-primary text-3xl">description</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-on-surface mb-4">Your Plan</h3>
+                        <p class="text-on-surface-variant leading-relaxed mb-6">
+                            Get a personalized diet plan summary that evolves with your progress and lifestyle changes.
+                        </p>
+                        <span class="text-xs font-bold text-primary uppercase tracking-widest">Tailored Path</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

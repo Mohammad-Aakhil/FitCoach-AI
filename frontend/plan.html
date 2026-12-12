@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>FitCoach AI - My Plan</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface": "#f9f9ff", "surface-tint": "#006e2d", "surface-container-low": "#f0f3ff",
+                        "surface-container-lowest": "#ffffff", "surface-container-high": "#dee8ff",
+                        "surface-container-highest": "#d8e3fb", "surface-container": "#e7eeff",
+                        "on-surface": "#111c2d", "on-surface-variant": "#3e4a3d",
+                        "primary": "#006b2c", "primary-container": "#00873a", "on-primary": "#ffffff",
+                        "on-primary-container": "#f7fff2", "primary-fixed": "#7ffc97", "primary-fixed-dim": "#62df7d",
+                        "secondary": "#3b6842", "secondary-container": "#baecbc", "on-secondary-container": "#406c46",
+                        "outline": "#6e7b6c", "outline-variant": "#bdcaba",
+                        "tertiary": "#a72d51", "tertiary-container": "#c74668",
+                    },
+                    fontFamily: { "headline": ["Inter"], "body": ["Inter"] },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+
+    <!-- SideNavBar -->
+    <aside class="fixed left-0 top-0 h-screen w-[240px] z-40 bg-white border-r border-slate-100 flex flex-col py-4">
+        <div class="text-xl font-bold text-slate-900 px-6 py-8">FitCoach AI</div>
+        <nav class="flex-1 space-y-1">
+            <a class="text-slate-600 hover:bg-slate-50 rounded-lg mx-3 px-4 py-3 flex items-center gap-3 transition-colors font-medium text-sm tracking-wide" href="index.html">
+                <span class="material-symbols-outlined">home</span> Home
+            </a>
+            <a class="text-slate-600 hover:bg-slate-50 rounded-lg mx-3 px-4 py-3 flex items-center gap-3 transition-colors font-medium text-sm tracking-wide" href="calculator.html">
+                <span class="material-symbols-outlined">calculate</span> Calculator
+            </a>
+            <a class="text-slate-600 hover:bg-slate-50 rounded-lg mx-3 px-4 py-3 flex items-center gap-3 transition-colors font-medium text-sm tracking-wide" href="chat.html">
+                <span class="material-symbols-outlined">smart_toy</span> AI Chat
+            </a>
+            <a class="bg-green-600 text-white rounded-lg mx-3 px-4 py-3 flex items-center gap-3 transition-colors font-medium text-sm tracking-wide" href="plan.html">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">description</span> My Plan
+            </a>
+        </nav>
+    </aside>
+
+    <!-- TopAppBar -->
+    <header class="fixed top-0 right-0 left-[240px] z-30 bg-white/80 backdrop-blur-md border-b border-slate-50 flex items-center justify-between px-8 h-16">
+        <h1 class="text-lg font-bold tracking-tight text-on-surface">My Plan</h1>
+        <div class="flex items-center gap-4">
+            <span class="material-symbols-outlined text-slate-500 hover:text-green-600 transition-colors cursor-pointer">notifications</span>
+            <span class="material-symbols-outlined text-slate-500 hover:text-green-600 transition-colors cursor-pointer">settings</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="ml-[240px] pt-24 px-8 pb-12">
+        <!-- Page Header -->
+        <div class="mb-10">
+            <h2 class="text-3xl font-bold text-on-surface tracking-tight mb-2">Your Diet Plan Summary</h2>
+            <p class="text-on-surface-variant font-medium">Personalized metabolic targets based on your AI assessment.</p>
+        </div>
+
+        <!-- No Data State (shown when no calculation done yet) -->
+        <div id="noData" class="text-center py-20">
+            <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-surface-container-low text-primary mb-6">
+                <span class="material-symbols-outlined text-4xl">calculate</span>
+            </div>
+            <h3 class="text-xl font-semibold mb-2">No plan yet</h3>
+            <p class="text-on-surface-variant mb-6">Go to the Calculator first to get your personalized nutrition plan.</p>
+            <a href="calculator.html" class="inline-block bg-primary text-white px-8 py-3 rounded-lg font-semibold hover:brightness-110 transition-all">
+                Go to Calculator
+            </a>
+        </div>
+
+        <!-- Plan Content (hidden until data exists) -->
+        <div id="planContent" style="display: none;">
+            <!-- Stat Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <div class="bg-surface-container-lowest p-6 rounded-xl">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-[0.75rem] font-semibold uppercase tracking-widest text-on-surface-variant">BMI Index</span>
+                        <span class="material-symbols-outlined text-primary">monitor_weight</span>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <span id="planBmi" class="text-4xl font-bold tracking-tighter text-on-surface">--</span>
+                        <span id="planBmiCat" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container">--</span>
+                    </div>
+                </div>
+                <div class="bg-surface-container-lowest p-6 rounded-xl">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-[0.75rem] font-semibold uppercase tracking-widest text-on-surface-variant">Daily Calories</span>
+                        <span class="material-symbols-outlined text-primary">local_fire_department</span>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <span id="planCals" class="text-4xl font-bold tracking-tighter text-on-surface">--</span>
+                        <span class="text-xs text-on-surface-variant">kcal/day</span>
+                    </div>
+                </div>
+                <div class="bg-surface-container-lowest p-6 rounded-xl">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-[0.75rem] font-semibold uppercase tracking-widest text-on-surface-variant">Protein Target</span>
+                        <span class="material-symbols-outlined text-primary">egg</span>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <span id="planProtein" class="text-4xl font-bold tracking-tighter text-on-surface">--</span>
+                        <span class="text-xs text-on-surface-variant">grams</span>
+                    </div>
+                </div>
+                <div class="bg-surface-container-lowest p-6 rounded-xl">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-[0.75rem] font-semibold uppercase tracking-widest text-on-surface-variant">Carbs / Fats</span>
+                        <span class="material-symbols-outlined text-primary">reorder</span>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <span id="planCarbsFat" class="text-3xl font-bold tracking-tighter text-on-surface">--</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Meal Plan Table -->
+            <section class="mb-12">
+                <div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
+                    <div class="p-8 border-b border-surface-container-low flex items-center justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-on-surface">Recommended Meal Plan</h3>
+                            <p class="text-sm text-on-surface-variant">AI-generated based on your calorie and macro targets</p>
+                        </div>
+                        <button id="generateBtn" class="flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-lg font-semibold text-sm hover:brightness-110 transition-all">
+                            <span class="material-symbols-outlined text-sm">auto_awesome</span>
+                            Generate Meal Plan
+                        </button>
+                    </div>
+                    <div id="mealPlanArea" class="p-8">
+                        <p class="text-on-surface-variant text-center py-8">Click "Generate Meal Plan" to get an AI-powered meal plan based on your targets.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tips Section -->
+            <section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2 bg-surface-container-low p-8 rounded-xl relative overflow-hidden">
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-2 text-primary mb-4">
+                            <span class="material-symbols-outlined">lightbulb</span>
+                            <h3 class="font-bold text-lg">Expert Nutrition Tips</h3>
+                        </div>
+                        <ul class="space-y-4">
+                            <li class="flex gap-4">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-xs font-bold text-primary flex-shrink-0">1</span>
+                                <p class="text-on-surface-variant text-sm leading-relaxed">
+                                    <strong class="text-on-surface">Prioritize Protein Spacing:</strong> Aim to consume 30-40g of protein every 3-4 hours to maximize muscle protein synthesis.
+                                </p>
+                            </li>
+                            <li class="flex gap-4">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-xs font-bold text-primary flex-shrink-0">2</span>
+                                <p class="text-on-surface-variant text-sm leading-relaxed">
+                                    <strong class="text-on-surface">The 80/20 Principle:</strong> Focus on whole, unprocessed foods 80% of the time, allowing for flexible dieting for the remaining 20%.
+                                </p>
+                            </li>
+                            <li class="flex gap-4">
+                                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-xs font-bold text-primary flex-shrink-0">3</span>
+                                <p class="text-on-surface-variant text-sm leading-relaxed">
+                                    <strong class="text-on-surface">Hydration Timing:</strong> Drink 500ml of water 30 minutes before meals to aid digestion and help manage satiety cues.
+                                </p>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="absolute -bottom-10 -right-10 w-48 h-48 bg-primary/5 rounded-full blur-3xl"></div>
+                </div>
+                <div class="bg-primary text-on-primary p-8 rounded-xl flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold mb-2">Need More Help?</h3>
+                        <p class="text-primary-fixed text-sm opacity-90 mb-6">Ask our AI Coach for personalized advice, food alternatives, or detailed explanations about your plan.</p>
+                    </div>
+                    <a href="chat.html" class="mt-4 bg-white text-primary px-6 py-3 rounded-lg font-bold text-sm hover:bg-surface-container-lowest transition-colors text-center">
+                        Chat with AI Coach
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        const API_BASE = "http://127.0.0.1:8000";
+
+        async function loadPlan() {
+            // Try DB first, fallback to localStorage
+            let data = null;
+            try {
+                const res = await fetch(`${API_BASE}/calculations`);
+                const history = await res.json();
+                if (history.length > 0) data = history[0]; // latest
+            } catch (e) {
+                console.log("DB fetch failed, using localStorage");
+            }
+
+            if (!data) {
+                const stored = localStorage.getItem("fitcoach_results");
+                if (stored) data = JSON.parse(stored);
+            }
+
+            if (!data) {
+                document.getElementById("noData").style.display = "block";
+                document.getElementById("planContent").style.display = "none";
+                return;
+            }
+
+            // Store for meal plan generation
+            window._planData = data;
+
+            document.getElementById("noData").style.display = "none";
+            document.getElementById("planContent").style.display = "block";
+
+            document.getElementById("planBmi").textContent = data.bmi;
+            document.getElementById("planBmiCat").textContent = data.bmi_category;
+            document.getElementById("planCals").textContent = Math.round(data.daily_calories).toLocaleString();
+            document.getElementById("planProtein").textContent = data.protein_g;
+            document.getElementById("planCarbsFat").textContent = `${data.carbs_g}g / ${data.fat_g}g`;
+        }
+
+        document.getElementById("generateBtn").addEventListener("click", async () => {
+            const data = window._planData || JSON.parse(localStorage.getItem("fitcoach_results") || "null");
+            if (!data) return;
+
+            const area = document.getElementById("mealPlanArea");
+            area.innerHTML = `<div class="text-center py-8"><span class="material-symbols-outlined text-primary animate-spin text-3xl">progress_activity</span><p class="text-on-surface-variant mt-2">Generating your personalized meal plan...</p></div>`;
+
+            try {
+                const res = await fetch(`${API_BASE}/meal-plan`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        daily_calories: data.daily_calories,
+                        goal: data.goal,
+                        protein_g: data.protein_g,
+                        carbs_g: data.carbs_g,
+                        fat_g: data.fat_g,
+                    }),
+                });
+                const result = await res.json();
+
+                if (result.meal_plan && result.meal_plan.length > 0) {
+                    let tableHTML = `
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-surface-container-low/50">
+                                    <th class="px-8 py-4 text-[0.75rem] font-bold uppercase tracking-widest text-on-surface-variant">Meal</th>
+                                    <th class="px-8 py-4 text-[0.75rem] font-bold uppercase tracking-widest text-on-surface-variant">Food Items</th>
+                                    <th class="px-8 py-4 text-[0.75rem] font-bold uppercase tracking-widest text-on-surface-variant text-right">Approx Calories</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-surface-container-low">
+                    `;
+                    const colors = ["bg-primary", "bg-primary-container", "bg-secondary", "bg-tertiary"];
+                    result.meal_plan.forEach((meal, i) => {
+                        tableHTML += `
+                            <tr class="hover:bg-surface-container-low/30 transition-colors">
+                                <td class="px-8 py-6">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-2 h-2 rounded-full ${colors[i % colors.length]}"></div>
+                                        <span class="font-semibold text-on-surface">${meal.meal}</span>
+                                    </div>
+                                </td>
+                                <td class="px-8 py-6 text-on-surface-variant leading-relaxed">${meal.food_items}</td>
+                                <td class="px-8 py-6 text-right font-bold text-on-surface">${meal.calories} kcal</td>
+                            </tr>
+                        `;
+                    });
+                    tableHTML += `</tbody></table>`;
+                    area.innerHTML = tableHTML;
+                } else {
+                    // Fallback: display raw text
+                    area.innerHTML = `<div class="text-sm text-on-surface-variant leading-relaxed whitespace-pre-wrap">${result.raw || "Meal plan generated. Check console for details."}</div>`;
+                }
+            } catch (err) {
+                area.innerHTML = `<p class="text-center text-error py-8">Failed to generate meal plan. Make sure the backend is running.</p>`;
+                console.error(err);
+            }
+        });
+
+        loadPlan();
+    </script>
+</body>
+</html>
