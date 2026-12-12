@@ -1,5 +1,7 @@
 # FitCoach AI – Fitness & Diet Coach
 
+[![CI](https://github.com/Mohammad-Aakhil/FitCoach-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/Mohammad-Aakhil/FitCoach-AI/actions/workflows/ci.yml)
+
 FitCoach AI is a small web app that works out your daily calorie and macro targets and gives you an AI diet coach to chat with. I built it as my MCA project.
 
 <p>
